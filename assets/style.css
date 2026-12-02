@@ -400,3 +400,12 @@ button { font: inherit; color: inherit; }
 .aim-tx p b{display:block;font-size:12px;color:var(--accent);font-weight:700}
 @media (max-width:960px){.aim-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.aim-grid{grid-template-columns:repeat(2,1fr);gap:12px}.aiteam-title{font-size:20px}}
+/* AI 팀원 움직임(12-02): 천천히 숨 쉬듯 확대 + 빛 지나감 */
+.aim-ph{position:relative}
+.aim-ph img{animation:aimDrift 9s ease-in-out infinite alternate}
+.aim:nth-child(2) .aim-ph img{animation-delay:-3s}.aim:nth-child(3) .aim-ph img{animation-delay:-6s}
+.aim-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,225,150,.18) 50%,transparent 65%);transform:translateX(-120%);animation:aimSweep 6s ease-in-out infinite;pointer-events:none}
+.aim:nth-child(2) .aim-ph::after{animation-delay:1.5s}.aim:nth-child(3) .aim-ph::after{animation-delay:3s}.aim:nth-child(4) .aim-ph::after{animation-delay:4.5s}
+@keyframes aimDrift{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
+@keyframes aimSweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.aim-ph img,.aim-ph::after{animation:none}}
