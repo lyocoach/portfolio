@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; }
 .intro-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; text-align: center; }
 
 .intro-circle {
-  --size: min(62vmin, 360px);
+  --size: min(80vmin, 540px, calc(100svh - 240px));
   position: relative; width: var(--size); height: var(--size);
   padding: 0; border: 0; border-radius: 50%; background: transparent;
   cursor: default; transition: transform .9s var(--ease);
