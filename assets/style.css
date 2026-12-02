@@ -382,3 +382,21 @@ button { font: inherit; color: inherit; }
 .edu-lead { margin-top: 4px; font-size: 15px; font-weight: 600; }
 .edu-shot.is-static { cursor: default; }
 .edu-shot.is-static:hover img { transform: none; box-shadow: 0 6px 18px rgba(10,30,70,.12); }
+
+/* AI 팀원(12-02) */
+.aiteam{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
+.aiteam-title{font-size:24px;font-weight:800;color:#fff}
+.aiteam-lead{margin-top:8px;color:rgba(255,255,255,.72);font-size:16px}
+.aim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px}
+.aim{border-radius:var(--radius);overflow:hidden;background:var(--navy-2);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column}
+.aim-ph{aspect-ratio:4/5;background:linear-gradient(160deg,#1A3563,#0E2240);display:grid;place-items:center;overflow:hidden}
+.aim-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.aim:hover .aim-ph img{transform:scale(1.04)}
+.aim-ico{font-size:54px;filter:saturate(.9)}
+.aim-tx{padding:14px 16px 16px;color:#fff}
+.aim-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#04211D;background:var(--accent);border-radius:999px;padding:3px 9px}
+.aim-tx h4{margin:8px 0 6px;font-size:17px}
+.aim-tx p{font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.75);margin:4px 0}
+.aim-tx p b{display:block;font-size:12px;color:var(--accent);font-weight:700}
+@media (max-width:960px){.aim-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.aim-grid{grid-template-columns:repeat(2,1fr);gap:12px}.aiteam-title{font-size:20px}}
