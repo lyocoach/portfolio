@@ -162,8 +162,9 @@
                 <li>원자료 교차 검증으로 오류를 바로잡은 뒤 보고</li>
                 <li>상반기 추진업무 회고 → 하반기 추진과제 수립 워크숍을 부서장과 공동 운영</li>
                 <li>AI업무혁신팀 확대를 축으로 전사 AX 중장기 로드맵 수립·추진</li>
+                <li>부서 성과 대시보드·인사기록카드(전자결재 연동 추진업무 평가) 구축 방향 제시·검수(팀원 개발), 인사팀 월간 업데이트</li>
               </ul></dd>
-              <dt>결과</dt><dd class="result">성과 데이터 기반 대표이사 보고 체계 구축 · 성과 기반 승진·연봉 결정 체계 마련</dd>
+              <dt>결과</dt><dd class="result">성과 데이터 기반 대표이사 보고 체계 구축 · 성과 기반 승진·연봉 결정 체계 마련 · 인사팀만 보던 성과 데이터를 전 조직에 공개, 매월 목표 확인·지난달 성과 회고 문화 정착</dd>
             </dl>
           </div></div>
         </article>
@@ -363,6 +364,7 @@
           </dl>
         
           <button type="button" class="ax-shots" data-shots="assets/shots/calendar-1.jpg,assets/shots/calendar-2.jpg" data-title="일일업무 달력"><img src="assets/shots/calendar-1.jpg" alt="일일업무 달력 화면" loading="lazy"><span>화면 보기 · 2장</span></button>
+          <a class="ax-try" href="#try-cal">직접 써 보기 →</a>
         </article>
         <article class="ax reveal" style="--d:.08s">
           <p class="ax-status is-plan">기획 완료</p>
@@ -411,15 +413,123 @@
       </div>
       <p class="note reveal">개인이 기획·구축한 사례이며 회사의 공식 자료가 아닙니다.</p>
 
+<div class="try" id="try" aria-labelledby="tryTitle" role="region">
+  <div>
+    <div class="try-head">
+      <p class="try-kicker">TRY IT · 체험판</p>
+      <h2 class="try-title" id="tryTitle">직접 눌러 보는 체험판</h2>
+      <p class="try-lead">실제 도구의 일하는 방식을 가상 자료로 바로 써 볼 수 있습니다. 입력한 내용은 저장되지 않습니다.</p>
+    </div>
+
+    <div class="try-tabs" role="tablist" aria-label="체험판 고르기">
+      <button class="try-tab" role="tab" id="tab-cal" aria-controls="try-cal" aria-selected="true">일일업무 달력</button>
+      <button class="try-tab" role="tab" id="tab-kpi" aria-controls="try-kpi" aria-selected="false" tabindex="-1">성과 지표 건강검진</button>
+      <button class="try-tab" role="tab" id="tab-ev" aria-controls="try-ev" aria-selected="false" tabindex="-1">추진업무 평가 계산기</button>
+    </div>
+
+    <!-- ===== 1. 일일업무 달력 ===== -->
+    <div class="try-panel" role="tabpanel" id="try-cal" aria-labelledby="tab-cal">
+      <div class="try-ph">
+        <div><h3>일일업무 달력</h3><p>가상 팀원의 한 주 업무를 적으면, 오른쪽에 주간 요약이 바로 정리됩니다.</p></div>
+        <span class="try-badge">체험용 가상 자료</span>
+      </div>
+      <div class="cal-legend" id="calLegend"></div>
+      <form class="cal-form" id="calForm" autocomplete="off">
+        <div><label class="try-label" for="calDay">요일</label><select id="calDay"></select></div>
+        <div><label class="try-label" for="calCat">분류</label><select id="calCat"></select></div>
+        <div class="f-text"><label class="try-label" for="calText">업무 내용</label><input id="calText" maxlength="40" placeholder="예: 신규 입사자 안내 자료 정리"></div>
+        <div><label class="try-label" for="calSt">상태</label><select id="calSt"><option value="done">완료</option><option value="plan">예정</option></select></div>
+        <button class="try-btn" type="submit">달력에 적기</button>
+      </form>
+      <div class="cal-body">
+        <div>
+          <div class="cal-week" id="calWeek" aria-label="가상 주간 달력"></div>
+          <p class="cal-hint">업무를 누르면 완료·예정이 바뀌고, × 로 지울 수 있습니다.</p>
+        </div>
+        <aside class="cal-sum" aria-live="polite">
+          <p class="try-sub">주간 요약</p>
+          <div class="cal-kpi" id="calKpi"></div>
+          <ul class="cal-bars" id="calBars"></ul>
+          <div class="cal-text" id="calText2"></div>
+          <button class="try-btn ghost" type="button" id="calReset" style="margin-top:12px">처음 상태로</button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===== 2. 성과 지표 건강검진 ===== -->
+    <div class="try-panel" role="tabpanel" id="try-kpi" aria-labelledby="tab-kpi" hidden>
+      <div class="try-ph">
+        <div><h3>성과 지표 건강검진</h3><p>부서를 고르면 최근 3개월 추이와 신호등이 나오고, 증감 사유를 적으면 보고 문장이 정리됩니다.</p></div>
+        <span class="try-badge">체험용 가상 자료</span>
+      </div>
+      <div class="kpi-depts" id="kpiDepts" role="group" aria-label="가상 부서 고르기"></div>
+      <p class="kpi-rule">
+        <span><b style="color:var(--s-good)">● 좋음</b> 3개월 전보다 3% 넘게 좋아짐</span>
+        <span><b style="color:var(--s-warn)">● 주의</b> ±3% 안 (정체)</span>
+        <span><b style="color:var(--s-check)">● 확인</b> 3% 넘게 나빠짐</span>
+        <span>* 낮을수록 좋은 지표는 반대로 판단</span>
+      </p>
+      <div class="kpi-body">
+        <div class="kpi-cards" id="kpiCards"></div>
+        <aside class="kpi-report" aria-live="polite">
+          <div class="kpi-rh"><p class="try-sub">보고 문장 (자동 정리)</p><button class="try-btn ghost" type="button" id="kpiCopy">복사</button></div>
+          <ol id="kpiReport"></ol>
+          <p class="kpi-copied" id="kpiCopied"></p>
+          <p class="cal-hint">순서: 확인 → 주의 → 좋음. 숫자를 바꾸면 신호등과 문장이 함께 바뀝니다.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===== 3. 추진업무 평가 계산기 ===== -->
+    <div class="try-panel" role="tabpanel" id="try-ev" aria-labelledby="tab-ev" hidden>
+      <div class="try-ph">
+        <div><h3>추진업무 평가 계산기</h3><p>업무별 1차·2차 평점(1~5)을 넣으면 종합 평점과 5단계 등급, 부서 평균 대비가 바로 나옵니다.</p></div>
+        <span class="try-badge">체험용 가상 자료</span>
+      </div>
+      <div class="ev-set">
+        <div><label class="try-label" for="evW">1차 : 2차 반영 비율</label>
+          <select id="evW"><option value="0.5">50 : 50</option><option value="0.4" selected>40 : 60</option><option value="0.3">30 : 70</option></select></div>
+        <div><label class="try-label" for="evAvg">가상 부서 평균</label>
+          <select id="evAvg"><option value="3.2">3.2</option><option value="3.5" selected>3.5</option><option value="3.8">3.8</option></select></div>
+      </div>
+      <div class="ev-tasks">
+        <div class="ev-head" aria-hidden="true"><span>추진업무</span><span>비중(%)</span><span>1차 평점</span><span>2차 평점</span><span style="text-align:right">점수</span><span></span></div>
+        <div id="evRows" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+      <button class="try-btn ghost ev-add" type="button" id="evAdd">+ 업무 추가 (최대 5개)</button>
+      <p class="ev-warn" id="evWarn" aria-live="polite"></p>
+      <div class="ev-result" aria-live="polite">
+        <div class="ev-box">
+          <p class="try-sub">종합 결과</p>
+          <div class="ev-total"><div class="ev-grade" id="evGrade">B</div><div><strong id="evScore">0.00</strong><span>종합 평점 (5점 만점)</span></div></div>
+          <p class="ev-cmp" id="evCmp"></p>
+        </div>
+        <div class="ev-box">
+          <p class="try-sub">5단계 등급 구간</p>
+          <div class="ev-scale" id="evScale">
+            <div class="ev-bands" id="evBands"></div>
+            <span class="ev-tick me" id="evTickMe">나</span>
+            <span class="ev-tick avg" id="evTickAvg">부서 평균</span>
+          </div>
+          <div class="ev-axis"><span>1.0</span><span>2.0</span><span>3.0</span><span>4.0</span><span>5.0</span></div>
+          <table class="ev-table" id="evTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <p class="try-foot">모든 이름·숫자는 체험용 가상 자료이며 실제 회사·인물과 관계없습니다. 화면 안에서만 계산하고 어디에도 저장·전송하지 않습니다.</p>
+  </div>
+</div>
+
       <div class="aiteam">
         <h3 class="aiteam-title reveal">역할별 AI 담당과 일하는 방식</h3>
         <p class="aiteam-lead reveal" style="--d:.06s">인사 업무를 역할별로 나눠 AI 담당을 직접 설계하고, 준비는 AI가·판단은 제가 합니다.</p>
         <div class="aim-grid">
-        <article class="aim reveal" style="--d:0s"><div class="aim-ph"><img src="assets/team-holo.jpg" alt="AI 담당 가상 이미지: 노무 담당" loading="lazy"></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>노무 담당</h4><p><b>맡기는 일</b>4대보험·휴직 절차, 근로기준법 질문 정리</p><p><b>제가 하는 일</b>사실 확인과 최종 판단</p></div></article>
+        <article class="aim reveal" style="--d:0s"><div class="aim-ph"><img src="assets/team-labor.jpg" alt="AI 담당 가상 인물 사진: 노무 담당" loading="lazy"></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>노무 담당</h4><p><b>맡기는 일</b>4대보험·휴직 절차, 근로기준법 질문 정리</p><p><b>제가 하는 일</b>사실 확인과 최종 판단</p></div></article>
         <article class="aim reveal" style="--d:0.06s"><div class="aim-ph"><img src="assets/team-hire.jpg" alt="AI 담당 가상 인물 사진: 채용 담당" loading="lazy"></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>채용 담당</h4><p><b>맡기는 일</b>직무별 면접 질문·평가표, 공고 문안 초안</p><p><b>제가 하는 일</b>질문 선택과 면접 진행</p></div></article>
         <article class="aim reveal" style="--d:0.12s"><div class="aim-ph"><img src="assets/team-edu.jpg" alt="AI 담당 가상 인물 사진: 교육설계(HRD) 담당" loading="lazy"></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>교육설계(HRD) 담당</h4><p><b>맡기는 일</b>요구분석·커리큘럼·교안 초안</p><p><b>제가 하는 일</b>방향 결정과 강의</p></div></article>
-        <article class="aim reveal" style="--d:0.18s"><div class="aim-ph"><span class="aim-ico" aria-hidden="true">📈</span></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>평가·보상 담당</h4><p><b>맡기는 일</b>성과 데이터 정리, 인상률 시나리오 계산</p><p><b>제가 하는 일</b>기준 설계, 경영진 협의</p></div></article>
-        <article class="aim reveal" style="--d:0.24s"><div class="aim-ph"><span class="aim-ico" aria-hidden="true">🧭</span></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>조직문화·진단 담당</h4><p><b>맡기는 일</b>설문 문항 초안, 응답 요약·주제 분류</p><p><b>제가 하는 일</b>해석, 변화 과제 결정</p></div></article>
+        <article class="aim reveal" style="--d:0.18s"><div class="aim-ph"><img src="assets/team-eval.jpg" alt="AI 담당 가상 인물 사진: 평가·보상 담당" loading="lazy"></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>평가·보상 담당</h4><p><b>맡기는 일</b>성과 데이터 정리, 인상률 시나리오 계산</p><p><b>제가 하는 일</b>기준 설계, 경영진 협의</p></div></article>
+        <article class="aim reveal" style="--d:0.24s"><div class="aim-ph"><img src="assets/team-culture.jpg" alt="AI 담당 가상 인물 사진: 조직문화·진단 담당" loading="lazy"></div><div class="aim-tx"><span class="aim-tag">AI</span><h4>조직문화·진단 담당</h4><p><b>맡기는 일</b>설문 문항 초안, 응답 요약·주제 분류</p><p><b>제가 하는 일</b>해석, 변화 과제 결정</p></div></article>
         </div>
         <p class="note reveal">AI 담당 사진은 AI로 만든 가상 인물입니다. 회사의 실제 업무 자료 없이 공개 법령·일반 지식으로 준비합니다.</p>
       </div>
@@ -590,6 +700,7 @@
   <button type="button" class="lb-next" aria-label="다음">›</button>
 </div>
 <script src="assets/shots.js"></script>
+<script src="assets/try.js"></script>
 <!-- 방문 통계(GoatCounter, 쿠키 없음) -->
 <script data-goatcounter="https://lyocoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
