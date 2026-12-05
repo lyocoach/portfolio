@@ -368,7 +368,7 @@ button { font: inherit; color: inherit; }
 .edu-row { margin-top: 32px; }
 .edu-label { font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: .04em; }
 .edu-marquee { position: relative; margin-top: 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.edu-track { display: flex; gap: 14px; width: max-content; animation: edu-scroll 40s linear infinite; }
+.edu-track { display: flex; gap: 14px; width: max-content; animation: edu-scroll 60s linear infinite; }
 .edu-marquee:hover .edu-track, .edu-marquee:has(:focus-visible) .edu-track { animation-play-state: paused; }
 @keyframes edu-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .edu-shot { flex: 0 0 auto; width: 170px; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; font: inherit; color: inherit; }
@@ -382,6 +382,7 @@ button { font: inherit; color: inherit; }
 .edu-lead { margin-top: 4px; font-size: 15px; font-weight: 600; }
 .edu-shot.is-static { cursor: default; }
 .edu-shot.is-static:hover img { transform: none; box-shadow: 0 6px 18px rgba(10,30,70,.12); }
+/* 실제 강의 장면 (1205) — 교육 현장 띠와 같은 방식, 사진만 크게 */
 
 /* AI 팀원(12-02) */
 .aiteam{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
