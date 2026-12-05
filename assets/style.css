@@ -567,3 +567,15 @@ button { font: inherit; color: inherit; }
 .try{padding:56px 0 24px}
 .ax-try{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
 .ax-try:hover{text-decoration:underline}
+
+/* 12-05 체험판 유도 */
+.ax-cta{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:16px;align-items:center;margin:26px 0 6px;padding:18px 22px;border-radius:16px;background:linear-gradient(120deg,rgba(45,212,191,.18),rgba(45,212,191,.06));border:1px solid rgba(45,212,191,.45);color:#fff;text-decoration:none;transition:transform .25s var(--ease),border-color .25s}
+.ax-cta:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ax-cta-k{grid-row:1/3;padding:6px 10px;border-radius:8px;background:var(--accent);color:#0b1a33;font-size:12px;font-weight:800;letter-spacing:.06em}
+.ax-cta b{font-size:18px}
+.ax-cta small{grid-column:2;color:rgba(255,255,255,.72);font-size:14px}
+.ax-cta i{grid-row:1/3;grid-column:3;font-style:normal;font-size:22px;color:var(--accent)}
+.ax-try-btn{display:block;margin-top:18px;padding:13px 16px;border-radius:12px;background:var(--accent);color:#0b1a33;font-weight:800;text-align:center;text-decoration:none;transition:filter .2s}
+.ax-try-btn:hover{filter:brightness(1.08)}
+.ax-shots-link{display:block;margin:10px auto 0;padding:4px;border:0;background:none;color:rgba(255,255,255,.7);font:inherit;font-size:14px;text-decoration:underline;cursor:zoom-in}
+@media (max-width:560px){.ax-cta{grid-template-columns:1fr auto;padding:16px}.ax-cta-k{grid-row:auto;justify-self:start;margin-bottom:8px}.ax-cta b{grid-column:1}.ax-cta small{grid-column:1}.ax-cta i{grid-row:2/4;grid-column:2}}
