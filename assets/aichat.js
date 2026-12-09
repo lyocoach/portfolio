@@ -46,6 +46,8 @@
 
   var box = document.createElement('div');
   box.className = 'aic'; box.hidden = true;
+  // 디자인 파일(style.css)이 예전 것으로 남아 있어도 창이 페이지 맨 아래가 아니라 화면 위에 뜨도록 (12-09 대표 지적)
+  box.style.position = 'fixed'; box.style.inset = '0'; box.style.zIndex = '1000';
   box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
   box.innerHTML = '<div class="aic-in"><button type="button" class="aic-x" aria-label="닫기">×</button>'
     + '<div class="aic-top"><img alt=""><div><span class="aim-tag">AI</span><h4></h4><p class="aic-note">체험판 · 미리 준비한 대화입니다. 실제 AI와 연결되어 있지 않습니다.</p></div></div>'
