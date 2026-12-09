@@ -632,9 +632,7 @@ button { font: inherit; color: inherit; }
 .po-branch .po-node:nth-child(n+3)::before{display:none}
 .po-mem li{width:72px}
 [data-chat].chat{cursor:pointer;transition:transform .2s}
-[data-chat].chat:hover{transform:translateY(-2px)}
 [data-chat].chat:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.po-mem li.chat:hover img,.po-mem li.chat:hover .po-ph,.po-head.chat:hover .po-av{border-color:#E9C46A}
 .aic-ph{width:min(34vw,150px);aspect-ratio:4/5;border-radius:12px;flex:none;display:grid;place-items:center;font-size:44px;font-weight:800;background:rgba(255,255,255,.08);color:var(--accent)}
 .aic-ph[hidden],.aic-top img[hidden]{display:none}
 .aic-duty{margin:0;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -642,3 +640,13 @@ button { font: inherit; color: inherit; }
 .aic-duty dd{margin:0;color:rgba(255,255,255,.88)}
 @media (max-width:640px){.po-branch{grid-template-columns:1fr}}
 @media (max-width:560px){.aic-ph{width:96px;font-size:34px}}
+/* 12-10 얼굴 누를 수 있음 표시 (말풍선 표시 + 떠오름 + 테두리) */
+.po-head.chat,.po-mem li.chat{position:relative}
+.po-head.chat::after,.po-mem li.chat::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2304211D'%3E%3Cpath d='M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-8l-5 4v-4H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4z'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}
+.po-head.chat::after{top:-2px;right:-4px}
+.po-mem li.chat::after{width:16px;height:16px;background-size:10px;top:-3px;left:calc(50% + 9px)}
+.po-head.chat .po-av,.po-mem li.chat img,.po-mem li.chat .po-ph{transition:transform .2s ease,box-shadow .2s ease}
+.po-head.chat:hover .po-av,.po-mem li.chat:hover img,.po-mem li.chat:hover .po-ph,.po-head.chat:focus-visible .po-av,.po-mem li.chat:focus-visible img,.po-mem li.chat:focus-visible .po-ph{transform:translateY(-3px);box-shadow:0 0 0 3px rgba(60,200,180,.45),0 6px 14px rgba(0,0,0,.18)}
+.chat-pulse .po-head.chat::after,.chat-pulse .po-mem li.chat::after{animation:chatPulse 1.4s ease-out 1}
+@keyframes chatPulse{0%{transform:scale(1)}35%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(60,200,180,.45)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.chat-pulse .po-head.chat::after,.chat-pulse .po-mem li.chat::after{animation:none}.po-head.chat:hover .po-av,.po-mem li.chat:hover img,.po-mem li.chat:hover .po-ph{transform:none}}

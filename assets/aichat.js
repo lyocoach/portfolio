@@ -113,3 +113,11 @@
     el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); open(el); } });
   });
 })();
+
+/* 12-10 얼굴 누를 수 있음 표시: 조직도가 처음 보일 때 말풍선 표시를 한 번 살짝 깜빡임 */
+(function(){
+  var org = document.querySelector('.porg'); if (!org || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ org.classList.add('chat-pulse'); io.disconnect(); } }, {threshold:.35});
+  io.observe(org);
+})();
