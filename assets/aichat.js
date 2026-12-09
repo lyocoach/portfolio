@@ -75,9 +75,9 @@
       qs.appendChild(b);
     });
     last = document.activeElement; box.hidden = false; document.body.style.overflow = 'hidden';
-    box.querySelector('.aic-x').focus();
+    box.querySelector('.aic-x').focus({preventScroll:true});
   }
-  function close(){ box.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+  function close(){ box.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus({preventScroll:true}); }
   box.addEventListener('click', function(e){ if (e.target === box || e.target.classList.contains('aic-x')) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) close(); });
   Array.prototype.forEach.call(document.querySelectorAll('.aim'), function(card){
